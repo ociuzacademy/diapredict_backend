@@ -1,0 +1,117 @@
+{% extends 'admin_app/base.html' %}
+
+{% block title %}Pending Doctors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Pending Doctor Approvals</h1>
+    <p class="page-subtitle">Review and approve doctor registrations</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Pending Doctors</h2>
+        <span class="badge badge-warning">{{ doctors.count }} Pending</span>
+    </div>
+
+    <div class="table-container">
+        {% if doctors %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialization</th>
+                    <th>Qualification</th>
+                    <th>License No.</th>
+                    <th>Experience</th>
+                    <th>Hospital</th>
+                    <th>Applied On</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>
+                        <strong>Dr. {{ doctor.user.get_full_name }}</strong>
+                        <br>
+                        <small style="color: #64748b;">{{ doctor.user.email }}</small>
+                    </td>
+                    <td>{{ doctor.get_specialization_display }}</td>
+                    <td>{{ doctor.qualification }}</td>
+                    <td>{{ doctor.license_number }}</td>
+                    <td>{{ doctor.experience_years }} years</td>
+                    <td>{{ doctor.hospital_name|default:"-" }}</td>
+                    <td>{{ doctor.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <div class="action-btns">
+                            <form method="post" action="{% url 'approve_doctor_action' doctor.id %}"
+                                style="display: inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                            </form>
+                            <button type="button" class="btn btn-danger btn-sm"
+                                onclick="openRejectModal({{ doctor.id }}, 'Dr. {{ doctor.user.get_full_name }}')">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-clock"></i>
+            <h3>No Pending Approvals</h3>
+            <p>All doctor registrations have been reviewed.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Reject Modal -->
+<div class="modal-overlay" id="rejectModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 class="modal-title">Reject Doctor</h2>
+            <p id="rejectDoctorName" style="color: #64748b;"></p>
+        </div>
+        <form method="post" id="rejectForm" action="">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="rejection_reason">Rejection Reason *</label>
+                <textarea name="rejection_reason" id="rejection_reason" class="form-control"
+                    placeholder="Please provide a reason for rejection..." required></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeRejectModal()">Cancel</button>
+                <button type="submit" class="btn btn-danger">Reject Doctor</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function openRejectModal(doctorId, doctorName) {
+        document.getElementById('rejectModal').classList.add('active');
+        document.getElementById('rejectDoctorName').textContent = doctorName;
+        document.getElementById('rejectForm').action = '/admin-app/dashboard/doctors/' + doctorId + '/reject/';
+    }
+
+    function closeRejectModal() {
+        document.getElementById('rejectModal').classList.remove('active');
+    }
+
+    // Close modal on clicking outside
+    document.getElementById('rejectModal').addEventListener('click', function (e) {
+        if (e.target === this) {
+            closeRejectModal();
+        }
+    });
+</script>
+{% endblock %}

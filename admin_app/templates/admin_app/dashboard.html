@@ -1,0 +1,124 @@
+{% extends 'admin_app/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Dashboard</h1>
+    <p class="page-subtitle">Welcome back! Here's an overview of your platform.</p>
+</div>
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon primary">
+            <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.total_users }}</h3>
+            <p>Total Users</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon secondary">
+            <i class="fas fa-user-md"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.total_doctors }}</h3>
+            <p>Total Doctors</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-user-clock"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.pending_doctors }}</h3>
+            <p>Pending Approvals</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-user-check"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.approved_doctors }}</h3>
+            <p>Approved Doctors</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon danger">
+            <i class="fas fa-user-times"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.rejected_doctors }}</h3>
+            <p>Rejected Doctors</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon primary">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.total_appointments }}</h3>
+            <p>Total Appointments</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon warning">
+            <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.pending_appointments }}</h3>
+            <p>Pending Appointments</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon success">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.completed_appointments }}</h3>
+            <p>Completed Appointments</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon secondary">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ stats.total_predictions }}</h3>
+            <p>Diabetes Predictions</p>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Quick Actions</h2>
+    </div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="{% url 'admin_pending_doctors_page' %}" class="btn btn-primary">
+            <i class="fas fa-user-clock"></i>
+            Review Pending Doctors
+        </a>
+        <a href="{% url 'admin_users_page' %}" class="btn btn-outline">
+            <i class="fas fa-users"></i>
+            View All Users
+        </a>
+        <a href="{% url 'admin_bookings_page' %}" class="btn btn-outline">
+            <i class="fas fa-calendar-alt"></i>
+            View Appointments
+        </a>
+    </div>
+</div>
+{% endblock %}

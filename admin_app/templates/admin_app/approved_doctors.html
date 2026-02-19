@@ -1,0 +1,60 @@
+{% extends 'admin_app/base.html' %}
+
+{% block title %}Approved Doctors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Approved Doctors</h1>
+    <p class="page-subtitle">View all approved healthcare professionals</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Approved Doctors</h2>
+        <span class="badge badge-success">{{ doctors.count }} Approved</span>
+    </div>
+
+    <div class="table-container">
+        {% if doctors %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Email</th>
+                    <th>Specialization</th>
+                    <th>Qualification</th>
+                    <th>Experience</th>
+                    <th>Hospital</th>
+                    <th>Fee</th>
+                    <th>Approved On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>
+                        <strong>Dr. {{ doctor.user.get_full_name }}</strong>
+                    </td>
+                    <td>{{ doctor.user.email }}</td>
+                    <td>
+                        <span class="badge badge-primary">{{ doctor.get_specialization_display }}</span>
+                    </td>
+                    <td>{{ doctor.qualification }}</td>
+                    <td>{{ doctor.experience_years }} years</td>
+                    <td>{{ doctor.hospital_name|default:"-" }}</td>
+                    <td>₹{{ doctor.consultation_fee }}</td>
+                    <td>{{ doctor.approval_date|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-check"></i>
+            <h3>No Approved Doctors</h3>
+            <p>No doctors have been approved yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

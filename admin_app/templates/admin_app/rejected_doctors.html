@@ -1,0 +1,58 @@
+{% extends 'admin_app/base.html' %}
+
+{% block title %}Rejected Doctors{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Rejected Doctors</h1>
+    <p class="page-subtitle">View all rejected doctor applications</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Rejected Doctors</h2>
+        <span class="badge badge-danger">{{ doctors.count }} Rejected</span>
+    </div>
+
+    <div class="table-container">
+        {% if doctors %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Email</th>
+                    <th>Specialization</th>
+                    <th>Qualification</th>
+                    <th>License No.</th>
+                    <th>Rejection Reason</th>
+                    <th>Applied On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>
+                        <strong>Dr. {{ doctor.user.get_full_name }}</strong>
+                    </td>
+                    <td>{{ doctor.user.email }}</td>
+                    <td>{{ doctor.get_specialization_display }}</td>
+                    <td>{{ doctor.qualification }}</td>
+                    <td>{{ doctor.license_number }}</td>
+                    <td>
+                        <span style="color: #ef4444;">{{ doctor.rejection_reason|default:"No reason provided" }}</span>
+                    </td>
+                    <td>{{ doctor.created_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-user-times"></i>
+            <h3>No Rejected Doctors</h3>
+            <p>No doctor applications have been rejected.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

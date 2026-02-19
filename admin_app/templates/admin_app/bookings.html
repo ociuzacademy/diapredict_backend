@@ -1,0 +1,75 @@
+{% extends 'admin_app/base.html' %}
+
+{% block title %}Bookings{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">All Bookings</h1>
+    <p class="page-subtitle">View and manage appointment bookings</p>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Appointments</h2>
+        <span class="badge badge-primary">{{ bookings.count }} Total</span>
+    </div>
+
+    <div class="table-container">
+        {% if bookings %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Booked On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>
+                        <strong>{{ booking.user.get_full_name }}</strong>
+                        <br>
+                        <small style="color: #64748b;">{{ booking.user.email }}</small>
+                    </td>
+                    <td>
+                        <strong>Dr. {{ booking.doctor.user.get_full_name }}</strong>
+                        <br>
+                        <small style="color: #64748b;">{{ booking.doctor.get_specialization_display }}</small>
+                    </td>
+                    <td>{{ booking.time_slot.date|date:"M d, Y" }}</td>
+                    <td>{{ booking.time_slot.start_time|time:"h:i A" }} - {{ booking.time_slot.end_time|time:"h:i A" }}
+                    </td>
+                    <td>{{ booking.reason|truncatewords:10|default:"-" }}</td>
+                    <td>
+                        {% if booking.status == 'PENDING' %}
+                        <span class="badge badge-warning">Pending</span>
+                        {% elif booking.status == 'CONFIRMED' %}
+                        <span class="badge badge-primary">Confirmed</span>
+                        {% elif booking.status == 'COMPLETED' %}
+                        <span class="badge badge-success">Completed</span>
+                        {% elif booking.status == 'CANCELLED' %}
+                        <span class="badge badge-danger">Cancelled</span>
+                        {% else %}
+                        <span class="badge">{{ booking.status }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ booking.booked_at|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>No Bookings Found</h3>
+            <p>There are no appointment bookings yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
