@@ -27,21 +27,13 @@ A Django-based REST API backend for diabetes risk prediction with role-based acc
 
 ## ⚙️ Installation & Setup
 
-### 1. Create Virtual Environment
-
-```bash
-cd c:\Users\nameed\Documents\dia_predict
-python -m venv venv
-venv\Scripts\activate
-```
-
-### 2. Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Create MySQL Database
+### 2. Create MySQL Database
 
 Open XAMPP MySQL shell or phpMyAdmin and run:
 
@@ -49,14 +41,14 @@ Open XAMPP MySQL shell or phpMyAdmin and run:
 CREATE DATABASE diapredict_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
-### 4. Run Migrations
+### 3. Run Migrations
 
 ```bash
 python manage.py makemigrations core_app
 python manage.py migrate
 ```
 
-### 5. Create Superuser (Admin)
+### 4. Create Superuser (Admin)
 
 ```bash
 python manage.py createsuperuser
@@ -64,7 +56,7 @@ python manage.py createsuperuser
 
 Enter email, first name, last name, and password when prompted.
 
-### 6. Run Development Server
+### 5. Run Development Server
 
 ```bash
 python manage.py runserver
@@ -75,7 +67,6 @@ python manage.py runserver
 Once the server is running, access:
 
 - **Swagger UI**: http://127.0.0.1:8000/swagger/
-- **ReDoc**: http://127.0.0.1:8000/redoc/
 - **Django Admin**: http://127.0.0.1:8000/admin/
 
 ## 🔑 API Endpoints Overview
@@ -174,13 +165,8 @@ Submit health parameters to get risk analysis:
 ```bash
 POST /api/user/predict/
 {
-    "pregnancies": 2,
     "glucose": 120,
-    "blood_pressure": 80,
-    "skin_thickness": 20,
-    "insulin": 85,
     "bmi": 25.5,
-    "diabetes_pedigree_function": 0.5,
     "age": 35
 }
 ```
@@ -238,7 +224,7 @@ DATABASES = {
         'USER': 'root',
         'PASSWORD': '',
         'HOST': 'localhost',
-        'PORT': '3308',  # XAMPP MySQL port
+        'PORT': '3306',  # XAMPP MySQL port
     }
 }
 ```
